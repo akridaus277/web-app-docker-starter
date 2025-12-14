@@ -1,0 +1,54 @@
+
+services:
+  # Database MongoDB
+  # mongo:
+  #   image: mongo:latest
+  #   container_name: web-app-docker-starter-database
+  #   ports:
+  #     - "27017:27017"  # Buka port ke host jika perlu
+  #   volumes:
+  #     - mongodb_data:/data/db  # Volume persisten
+  #   networks:
+  #     - web-app-docker-starter-network
+
+  # Backend FastAPI
+  backend:
+    build:
+      context: ./backend  # Sesuaikan path ke folder backend kamu
+      dockerfile: dockerfile
+    image: fachryfirdaus777/web-app-docker-starter-backend:0.0.0.2
+    container_name: web-app-docker-starter-backend
+    ports:
+      - "8000:8000"
+    # environment:
+      # Gunakan nama service 'mongo' sebagai hostname untuk akses internal
+      # - DB_URL=mongodb://mongo:27017/
+      # - DB_NAME=fastapi_db
+      # - DB_COLLECTION_NAME=items
+    # depends_on:
+    #   - mongo
+    networks:
+      - web-app-docker-starter-network
+
+  # Frontend Vue.js (disajikan oleh Nginx)
+  frontend:
+    build:
+      context: ./frontend  # Sesuaikan path ke folder frontend kamu
+      dockerfile: dockerfile
+    image: fachryfirdaus777/web-app-docker-starter-frontend:0.0.0.8
+    container_name: web-app-docker-starter-frontend
+    ports:
+      - "8085:80"  # Frontend akan diakses di http://localhost:8085
+    depends_on:
+      - backend
+    networks:
+      - web-app-docker-starter-network
+
+# Definisikan volume persisten untuk MongoDB
+# volumes:
+#   mongodb_data:
+
+# Definisikan jaringan internal untuk komunikasi antar service
+networks:
+  web-app-docker-starter-network:
+    driver: bridge

@@ -1,0 +1,6 @@
+backend/app/.env
+backend/app/docker-starter-project-e2d6d52896d5.json
+backend/venv
+frontend/vue/node_modules
+frontend/vue/.vscode
+frontend/vue/.env
